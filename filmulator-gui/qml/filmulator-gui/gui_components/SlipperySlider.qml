@@ -340,9 +340,9 @@ Item {
             return Math.max(posAtMinimum, Math.min(posAtMaximum, val))
         }
 
-        function updateHandlePosition(mouse) {
+        function updateHandlePosition(mousex) {
             var pos, overThreshold
-            pos = clamp (mouse.x + clickOffset - fakeHandle.width/2)
+            pos = clamp (mousex + clickOffset - fakeHandle.width/2)
             var offSliderThresh = Math.abs(clickOffset2) > (fakeHandle.width/2)
             if (overDragThresh || offSliderThresh) {
                 slider.sliderState = "fromMouse"
@@ -355,18 +355,18 @@ Item {
             }
         }
 
-        onPositionChanged: {
+        onPositionChanged: (mouse) => {
             if (pressed) {
                 //If it has ever exceeded the drag threshold, it will stay that way (until released)
                 overDragThresh = overDragThresh || (Math.abs(mouse.x - pressX) >= 1);
-                updateHandlePosition(mouse)
+                updateHandlePosition(mouse.x)
             }
 
             var point = mouseArea.mapToItem(fakeHandle, mouse.x, mouse.y)
             handleHovered = fakeHandle.contains(Qt.point(point.x, point.y))
         }
 
-        onPressed: {
+        onPressed: (mouse) => {
             preventStealing = true
             if (slider.activeFocusOnPress) {
                 slider.forceActiveFocus()
@@ -388,7 +388,7 @@ Item {
             //console.log("offSliderThresh")
             //console.log(Math.abs(clickOffset2) > fakeHandle.width/2)
 
-            updateHandlePosition(mouse)
+            updateHandlePosition(mouse.x)
         }
 
         onReleased: {
