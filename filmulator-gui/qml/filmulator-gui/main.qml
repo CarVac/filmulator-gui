@@ -394,9 +394,6 @@ ApplicationWindow {
 
         onEnabledChanged: {
             if (enabled) {
-                console.log("tooltip requested")
-                console.log(xInput)
-                console.log(yInput)
                 tooltipCatcher.setPosition(xInput, yInput)
             }
         }
@@ -407,7 +404,6 @@ ApplicationWindow {
         // is not where it was when the tooltip was triggered.
         onPositionChanged: {
             if (!hoverDetector.hovered) {
-                console.log("tooltip pos changed")
                 tooltipCatcher.visible = false
                 tooltipCatcher.enabled = false
                 tooltipCatcher.primed = false
@@ -415,14 +411,12 @@ ApplicationWindow {
         }
         onExited: {
             if (!hoverDetector.hovered) {
-                console.log("tooltip exited")
                 tooltipCatcher.visible = false
                 tooltipCatcher.enabled = false
                 tooltipCatcher.primed = false
             }
         }
         onWheel: {
-            console.log("tooltip wheeled")
             tooltipCatcher.visible = false
             tooltipCatcher.enabled = false
             tooltipCatcher.primed = false
