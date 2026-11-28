@@ -112,14 +112,27 @@ Item {
         width: parent.width
         height: parent.height
         radius: 3 * uiScale
+        property color maincolor: root.checked ? Colors.lightOrange : Colors.brightGray
+        property color hlcolor: root.checked ? Colors.lightOrange : Colors.brightGrayL
+        property color edge: root.checked ? Colors.weakOrange : Colors.middleGray
         gradient: Gradient {
-            GradientStop {color: root.checked ? Colors.lightOrange : Colors.brightGrayL; position: 0.0}
-            GradientStop {color: root.checked ? Colors.lightOrange : Colors.brightGray; position: 0.1}
-            GradientStop {color: root.checked ? Colors.lightOrange : Colors.brightGray; position: 1.0}
+            GradientStop {color: background.hlcolor; position: 0.0}
+            GradientStop {color: background.maincolor; position: 0.1}
+            GradientStop {color: background.maincolor; position: 1.0}
         }
 
         border.width: 1 * uiScale
-        border.color: root.checked ? Colors.weakOrange : Colors.middleGray
+        border.color: edge
+
+        Behavior on maincolor {
+            ColorAnimation { duration: 200 }
+        }
+        Behavior on hlcolor {
+            ColorAnimation { duration: 200 }
+        }
+        Behavior on edge {
+            ColorAnimation { duration: 200 }
+        }
     }
 
     MouseArea {
@@ -127,6 +140,7 @@ Item {
 
         Rectangle {
             id: handle
+            x: root.checked ? internal.max : internal.min
             width: 30 * uiScale
             height: 20 * uiScale
             radius: 3 * uiScale
@@ -139,7 +153,8 @@ Item {
 
             Behavior on x {
                 SmoothedAnimation {
-                    velocity: 200 * uiScale
+                    duration: 200
+                    //velocity: 200 * uiScale
                 }
             }
 
@@ -164,10 +179,10 @@ Item {
 
         onReleased: {
             if (drag.active) {
-                checked = (handle.x < max/2) ? false : true;
+                checked = (handle.x < internal.max/2) ? false : true;
                 handle.x = checked ? internal.max : internal.min
             } else {
-                checked = (handle.x === max) ? false : true
+                checked = (handle.x === internal.max) ? false : true
             }
         }
 
