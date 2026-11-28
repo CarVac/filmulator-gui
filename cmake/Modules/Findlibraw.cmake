@@ -52,3 +52,10 @@ find_package_handle_standard_args(libraw DEFAULT_MSG LIBRAW_LIBRARIES LIBRAW_INC
 # show the LIBRAW_INCLUDE_DIR and LIBRAW_LIBRARIES variables only in the advanced view
 mark_as_advanced(LIBRAW_INCLUDE_DIR LIBRAW_LIBRARIES)
 
+if(libraw_FOUND AND NOT TARGET libraw::raw_r)
+    add_library(libraw::raw_r UNKNOWN IMPORTED)
+    set_target_properties(libraw::raw_r PROPERTIES
+        IMPORTED_LOCATION "${RAW_R_LIBRARY}"
+        INTERFACE_INCLUDE_DIRECTORIES "${LIBRAW_INCLUDE_DIR}"
+    )
+endif()
