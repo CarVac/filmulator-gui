@@ -142,21 +142,26 @@ qt_add_resources(filmulator_RSCS
     filmulator-gui/resources/pixmaps.qrc
 )
 
+file(GLOB_RECURSE filmulator_HDRS "filmulator-gui/*.h" "filmulator-gui/*.hpp")
+
 if(APPLE)
     add_executable(filmulator MACOSX_BUNDLE
         ${filmulator_SRCS}
         ${filmulator_RSCS}
+        ${filmulator_HDRS}
     )
 elseif(WIN32)
     add_executable(filmulator # WIN32 # comment out WIN32 to get a terminal window
         ${filmulator_SRCS}
         ${filmulator_RSCS}
+        ${filmulator_HDRS}
     )
     target_link_directories(filmulator PRIVATE ${GLIB2_LIBRARY_DIRS})
 else()
     add_executable(filmulator
         ${filmulator_SRCS}
         ${filmulator_RSCS}
+        ${filmulator_HDRS}
     )
 endif()
 target_compile_definitions(filmulator PRIVATE)
