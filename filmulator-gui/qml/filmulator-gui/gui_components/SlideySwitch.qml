@@ -102,7 +102,7 @@ Item {
     */
     signal clicked
 
-    Keys.onPressed: {
+    Keys.onPressed: (event) => {
         if (event.key === Qt.Key_Space && !event.isAutoRepeat)
             checked = !checked;
     }
