@@ -42,15 +42,15 @@ ApplicationWindow {
             Layout.minimumHeight: 200 * uiScale
             TabBar {
                 id: tabs
+                y: 4 * uiScale
 
                 background:  Rectangle {
                     //needs to be invisible
                     color: "#00000000"
                 }
                 property real tabwidth: 105
-                property real tabheight: 61
                 property real rectx: 4
-                property real recty: 28.5
+                property real recty: 0
                 property real rectheight: 54
 
                 Shortcut {
@@ -80,11 +80,9 @@ ApplicationWindow {
                     id: importButton
                     text: qsTr("Import")
                     width: tabs.tabwidth * uiScale
-                    height: tabs.tabheight * uiScale
                     background: Rectangle {
                         x: tabs.rectx * uiScale
-                        //WTF WHY!? why doesn't it scale properly if I don't do this instead of just uiscale?
-                        y: tabs.recty * (1+1.2*(uiScale-1))
+                        y: tabs.recty * uiScale
                         width: parent.width - 5*uiScale
                         height: tabs.rectheight * uiScale
                         radius: 8 * uiScale
@@ -136,11 +134,10 @@ ApplicationWindow {
                     id: organizeButton
                     text: qsTr("Organize")
                     width: tabs.tabwidth * uiScale
-                    height: tabs.tabheight * uiScale
+                    //height: tabs.tabheight * uiScale
                     background: Rectangle {
                         x: tabs.rectx * uiScale
-                        //WTF WHY!? why doesn't it scale properly if I don't do this instead of just uiscale?
-                        y: tabs.recty * (1+1.2*(uiScale-1))
+                        y: tabs.recty * uiScale
                         width: parent.width - 5*uiScale
                         height: tabs.rectheight * uiScale
                         radius: 8 * uiScale
@@ -175,11 +172,10 @@ ApplicationWindow {
                     id: filmulateButton
                     text: qsTr("Filmulate")
                     width: tabs.tabwidth * uiScale
-                    height: tabs.tabheight * uiScale
+                    //height: tabs.tabheight * uiScale
                     background: Rectangle {
                         x: tabs.rectx * uiScale
-                        //WTF WHY!? why doesn't it scale properly if I don't do this instead of just uiscale?
-                        y: tabs.recty * (1+1.2*(uiScale-1))
+                        y: tabs.recty * uiScale
                         width: parent.width - 5*uiScale
                         height: tabs.rectheight * uiScale
                         radius: 8 * uiScale
@@ -214,11 +210,10 @@ ApplicationWindow {
                     id: settingsButton
                     text: qsTr("Settings")
                     width: tabs.tabwidth * uiScale
-                    height: tabs.tabheight * uiScale
+                    //height: tabs.tabheight * uiScale
                     background: Rectangle {
                         x: tabs.rectx * uiScale
-                        //WTF WHY!? why doesn't it scale properly if I don't do this instead of just uiscale?
-                        y: tabs.recty * (1+1.2*(uiScale-1))
+                        y: tabs.recty * uiScale
                         width: parent.width - 5*uiScale
                         height: tabs.rectheight * uiScale
                         radius: 8 * uiScale
