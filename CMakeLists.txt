@@ -143,6 +143,7 @@ qt_add_resources(filmulator_RSCS
 )
 
 file(GLOB_RECURSE filmulator_HDRS "filmulator-gui/*.h" "filmulator-gui/*.hpp")
+list(FILTER filmulator_HDRS EXCLUDE REGEX ".*/eigen/.*")
 
 if(APPLE)
     add_executable(filmulator MACOSX_BUNDLE
@@ -172,6 +173,7 @@ target_compile_options(filmulator
     PRIVATE
         ${DEFAULT_CXX_COMPILER_FLAGS}
         -DHAVE_CONFIG_H
+        -DTOUT
         $<$<CXX_COMPILER_ID:MSVC>:/openmp:experimental>
 )
 
