@@ -19,7 +19,7 @@ ApplicationWindow {
     property bool cropping: false
     property bool helpMode: false
 
-    onClosing: {
+    onClosing: (close) => {
         close.accepted = false
         importModel.exitWorker()
         filmProvider.exitWorker()
@@ -371,11 +371,13 @@ ApplicationWindow {
 
 
     //Tooltip handling
-    onTooltipWanted: {
+    onTooltipWanted: (text, x, y) => {
         tooltipText.text = text
         tooltipCatcher.primed = true
         tooltipCatcher.xInput = x
         tooltipCatcher.yInput = y
+        tooltipCatcher.startX = x
+        tooltipCatcher.startY = y
         tooltipCatcher.enabled = true
         tooltipCatcher.visible = true
     }
@@ -390,30 +392,57 @@ ApplicationWindow {
         propagateComposedEvents: true
         property int xInput
         property int yInput
+        property real startX
+        property real startY
         property Item sourceItem
         property bool primed: false
 
         onEnabledChanged: {
             if (enabled) {
+                console.log("tooltip requested")
+                console.log(xInput)
+                console.log(yInput)
                 tooltipCatcher.setPosition(xInput, yInput)
             }
         }
 
+        //In Qt6, these first two have been firing instantly when the tooltip starts.
+        //So I put a tiny box under where we expect the cursor to be (hoverItem)
+        // with a hover handler, and only disable the tooltip if the mouse
+        // is not where it was when the tooltip was triggered.
         onPositionChanged: {
-            tooltipCatcher.visible = false
-            tooltipCatcher.enabled = false
-            tooltipCatcher.primed = false
+            if (!hoverDetector.hovered) {
+                console.log("tooltip pos changed")
+                tooltipCatcher.visible = false
+                tooltipCatcher.enabled = false
+                tooltipCatcher.primed = false
+            }
         }
         onExited: {
-            tooltipCatcher.visible = false
-            tooltipCatcher.enabled = false
-            tooltipCatcher.primed = false
+            if (!hoverDetector.hovered) {
+                console.log("tooltip exited")
+                tooltipCatcher.visible = false
+                tooltipCatcher.enabled = false
+                tooltipCatcher.primed = false
+            }
         }
         onWheel: {
+            console.log("tooltip wheeled")
             tooltipCatcher.visible = false
             tooltipCatcher.enabled = false
             tooltipCatcher.primed = false
             wheel.accepted = false
+        }
+
+        Rectangle {
+            id: hoverItem
+            width: 1
+            height: 1
+            z: 11
+            color: Colors.brightOrange
+            HoverHandler {
+                id: hoverDetector
+            }
         }
 
         Rectangle {
@@ -459,6 +488,8 @@ ApplicationWindow {
             }
         }
         function setPosition(xIn, yIn) {
+            hoverItem.x = xIn
+            hoverItem.y = yIn
             if (tooltipBox.height + yIn < root.height) {
                 tooltipBox.y = yIn
                 tooltipBox.topAnchor = true
