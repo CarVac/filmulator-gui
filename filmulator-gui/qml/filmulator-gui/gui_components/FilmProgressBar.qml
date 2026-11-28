@@ -8,7 +8,7 @@ Item {
     property real uiScale: 1
     width: 200 * uiScale
     height: 30 * uiScale
-    property alias value: progressBar.value
+    property real value: 1
     property alias tooltipText: tooltip.tooltipText
     property bool mini: false
 
@@ -16,6 +16,27 @@ Item {
 
     signal tooltipWanted(string text, int coordX, int coordY)
 
+    Rectangle {
+        x: __padding
+        y: __padding
+        width: root.width - __padding * 2
+        height: root.height - __padding * 2
+        radius: 3 * uiScale
+        color: Colors.brightGrayH
+        border.width: 1 * uiScale
+        border.color: Colors.middleGray
+    }
+    Rectangle {
+        x: __padding
+        y: __padding
+        width: parent.value * (parent.width - __padding * 2)
+        height: parent.height - __padding * 2
+        color: Colors.lightOrange
+        border.color: root.mini ? Colors.lightOrange : Colors.weakOrange
+        radius: 3 * uiScale
+    }
+
+    /*
     ProgressBar {
         id: progressBar
         indeterminate: false
@@ -43,6 +64,7 @@ Item {
             }
         }
     }
+    */
     ToolTip {
         id: tooltip
         anchors.fill: root
