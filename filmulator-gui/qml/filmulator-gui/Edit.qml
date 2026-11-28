@@ -471,7 +471,7 @@ SlimSplitView {
                     anchors.fill: parent
                     hoverEnabled: true
                     acceptedButtons: Qt.LeftButton
-                    onDoubleClicked: {
+                    onDoubleClicked: (mouse) => {
                         if (bottomImage.scale < flicky.fitScale || bottomImage.scale === 1/Screen.devicePixelRatio) {
                             bottomImage.scale = flicky.fitScale
                             flicky.contentX = Math.floor(cropMargin*uiScale*cropping)
@@ -2090,7 +2090,7 @@ SlimSplitView {
             id: wheelCapture
             anchors.fill: flicky
             acceptedButtons: Qt.NoButton//Qt.RightButton
-            onWheel: {
+            onWheel: (wheel) => {
                 var oldMouseX = wheel.x + flicky.contentX - Math.max(0, 0.5*(flicky.width  - bottomImage.width*bottomImage.scale))  - Math.floor(cropMargin*uiScale*cropping)
                 var oldMouseY = wheel.y + flicky.contentY - Math.max(0, 0.5*(flicky.height - bottomImage.height*bottomImage.scale)) - Math.floor(cropMargin*uiScale*cropping)
                 //1.2 is the zoom factor for a normal wheel click, and 120 units is the 'angle' of a normal wheel click.
