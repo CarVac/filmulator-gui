@@ -71,8 +71,10 @@ import "../colors.js" as Colors
 Item {
     id: root
     property real uiScale: 1
-    width: 70 * uiScale
+    property real rootWidth: 70 * uiScale
+    width: rootWidth//70 * uiScale
     height: 20 * uiScale
+    property real handleWidth: 30 * uiScale
 
     /*!
         This property is \c true if the control is checked.
@@ -141,7 +143,7 @@ Item {
         Rectangle {
             id: handle
             x: root.checked ? internal.max : internal.min
-            width: 30 * uiScale
+            width: root.handleWidth //30 * uiScale
             height: 20 * uiScale
             radius: 3 * uiScale
             gradient: Gradient {
@@ -163,7 +165,7 @@ Item {
         }
 
         property real min: 0
-        property real max: background.width - handle.width
+        property real max: root.rootWidth - root.handleWidth
         focus: true
         anchors.fill: parent
         drag.threshold: 0
@@ -171,7 +173,6 @@ Item {
         drag.axis: Drag.XAxis
         drag.minimumX: min
         drag.maximumX: max
-
         onPressed: {
             if (activeFocusOnPress)
                 root.forceActiveFocus()
