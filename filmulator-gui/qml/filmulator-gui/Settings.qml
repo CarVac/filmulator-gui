@@ -109,7 +109,7 @@ Rectangle {
             valueText: value.toFixed(1)
             changed: false
             onValueChanged: {
-                if (Math.abs(value - defaultValue) < 0.05) {
+                if (Math.abs(value - settings.getUiScale()) < 0.05) {
                     uiScaleSlider.changed = false
                 } else {
                     uiScaleSlider.changed = true
