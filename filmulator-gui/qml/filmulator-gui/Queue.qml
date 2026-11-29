@@ -267,7 +267,7 @@ Item {
                             ColumnLayout {
                                 id: menuLayout
                                 spacing: 0 * root.uiScale
-                                x: Math.min(Math.max(0,-queueDelegate.mapToItem(rightclickParent,0,0).x), sizer.mapToItem(queueDelegate,sizer.width,0).x - width)
+                                x: Math.min(Math.max(0,queueDelegate.mapToItem(rightclickParent,0,0).x), sizer.width - width)
                                 y: queueDelegate.mapToItem(rightclickParent,0,0).y - (30*6 + 2) * root.uiScale //30 high, 6 menu items, 2 px spacer
                                 z: 2
                                 width: 200 * root.uiScale
