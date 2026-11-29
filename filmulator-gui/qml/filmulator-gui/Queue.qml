@@ -92,13 +92,18 @@ Item {
             }
         }
 
-        displaced: Transition {
+        Transition {
+            id: displaceTransition
             NumberAnimation {
+                id: displaceAnimation
                 properties: "x"
                 easing.type: Easing.OutQuad
                 duration: 200
             }
         }
+        displaced: displaceTransition
+        moveDisplaced: displaceTransition
+
         add: Transition {
             NumberAnimation {
                 property: "widthScale"
@@ -713,16 +718,27 @@ Item {
                 DropArea {
                     id: dropArea
                     anchors.fill: parent
+                    property bool movingItems: false
 
-                    onEntered: {
+                    Timer {
+                        id: moveDebounce
+                        interval: displaceAnimation.duration
+                        onTriggered: parent.movingItems = false
+                    }
+
+                    onEntered: (drag) => {
                         var source = drag.source.visualIndex
                         var dest = delegateRoot.visualIndex
                         //Tell the root that the cursor has moved to initiate scrolling.
                         root.newX = mapToItem(root,drag.x,drag.y).x
-                        visualModel.items.move(source, dest)
+                        if (movingItems === false) {
+                            movingItems = true
+                            visualModel.items.move(source, dest)
+                            moveDebounce.restart()
+                        }
                     }
 
-                    onPositionChanged: {
+                    onPositionChanged: (drag) => {
                         //Tell the root that the cursor has moved to initiate scrolling.
                         root.newX = mapToItem(root,drag.x,drag.y).x
                     }
