@@ -33,6 +33,7 @@ ApplicationWindow {
     }
 
     SlimSplitView {
+        id: mainView
         anchors.fill: parent
         orientation: Qt.Vertical
 
@@ -340,9 +341,10 @@ ApplicationWindow {
 
             Queue {
                 id: queueItem
-                onEditTab: tabs.currentIndex == 2
+                onEditTab: tabs.currentIndex === 2
                 anchors.fill: parent
                 uiScale: root.uiScale
+                rightclickParent: mainView
                 Connections {
                     target: root
                     function onImageURL(newURL) {
@@ -391,6 +393,7 @@ ApplicationWindow {
         property real startY
         property Item sourceItem
         property bool primed: false
+        z: 999
 
         onEnabledChanged: {
             if (enabled) {
@@ -427,7 +430,7 @@ ApplicationWindow {
             id: hoverItem
             width: 1
             height: 1
-            z: 11
+            z: 10
             color: Colors.brightOrange
             HoverHandler {
                 id: hoverDetector

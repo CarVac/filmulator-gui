@@ -28,6 +28,8 @@ Item {
 
     property bool rightClicked: false
 
+    property Item rightclickParent
+
     signal doubleClicked()
 
     onDraggingChanged: {
@@ -232,19 +234,17 @@ Item {
                     Component {
                         id: rightClickMenu
                         Item {
+                            id: menuItem
                             anchors.fill: parent
+                            parent: root.rightclickParent
                             Item {
                                 id: sizer
-                                parent: GetRootObject.getDocRoot(root)
                                 anchors.fill: parent
                             }
 
                             MouseArea {
                                 id: clickCatcher
-                                x: -queueDelegate.mapToItem(null,0,0).x - sizer.width
-                                y: -queueDelegate.mapToItem(null,0,0).y - sizer.height
-                                width: sizer.width * 3
-                                height: sizer.height * 3
+                                anchors.fill: parent
                                 z: 1
                                 acceptedButtons: Qt.AllButtons
                                 onClicked: {
@@ -262,8 +262,8 @@ Item {
                             ColumnLayout {
                                 id: menuLayout
                                 spacing: 0 * root.uiScale
-                                x: Math.min(Math.max(0,-queueDelegate.mapToItem(null,0,0).x), sizer.mapToItem(queueDelegate,sizer.width,0).x - width)
-                                anchors.bottom: parent.top
+                                x: Math.min(Math.max(0,-queueDelegate.mapToItem(rightclickParent,0,0).x), sizer.mapToItem(queueDelegate,sizer.width,0).x - width)
+                                y: queueDelegate.mapToItem(rightclickParent,0,0).y - (30*6 + 2) * root.uiScale //30 high, 6 menu items, 2 px spacer
                                 z: 2
                                 width: 200 * root.uiScale
 
@@ -680,10 +680,6 @@ Item {
                                         }
                                     }
                                 }
-                                Item {
-                                    id: rightClickBottomSpacer
-                                    implicitHeight: 2*uiScale
-                                }
                             }
                         }
                     }
@@ -942,7 +938,7 @@ Item {
         id: wheelstealer
         anchors.fill: listView
         acceptedButtons: Qt.NoButton
-        onWheel: {
+        onWheel: (wheel) => {
             //Set the scroll deceleration and max speed higher for wheel scrolling.
             //It should be reset when the view stops moving.
             //For now, this is 10x higher than standard.
