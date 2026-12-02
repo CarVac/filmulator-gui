@@ -15,7 +15,7 @@ class SqlModel : public QAbstractTableModel {
   public:
     explicit SqlModel(QObject *parent = 0);
 
-    void setQuery(const QSqlQuery &query);
+    void setQuery(QSqlQuery query);
     void generateRoleNames();
 
     QVariant data(const QModelIndex &item, int role) const;

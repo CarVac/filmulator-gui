@@ -12,14 +12,13 @@ class BasicSqlModel : public SqlModel {
 
   public:
     explicit BasicSqlModel(QObject *parent = 0);
-    void setQuery(const QSqlQuery &query);
+    void setQuery(QSqlQuery query);
     void signalChange() { emit basicSqlModelChanged(); }
 
   signals:
     void basicSqlModelChanged();
 
   protected:
-    QSqlQuery m_modelQuery;
     // modelQuery isn't used so we make it return an empty query
     QSqlQuery modelQuery() { return QSqlQuery(""); }
     void      emitChange() { emit basicSqlModelChanged(); }

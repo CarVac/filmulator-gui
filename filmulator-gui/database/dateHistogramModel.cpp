@@ -5,6 +5,7 @@
 #include <QSqlRecord>
 #include <QString>
 #include <iostream>
+#include <utility>
 #include <math.h>
 
 #define ROUND_JULDAY(a) round(a)
@@ -71,7 +72,7 @@ void DateHistogramModel::setQuery(const int timezone, const int minRating, const
     dateHistoString.append("ORDER BY");
     dateHistoString.append("    thedate ASC;");
     // clang-format on
-    m_modelQuery = QSqlQuery(QString::fromStdString(dateHistoString), db);
+    QSqlQuery modelQuery = QSqlQuery(QString::fromStdString(dateHistoString), db);
 
     QSqlQuery todayQuery(db);
     // Today
@@ -167,7 +168,7 @@ void DateHistogramModel::setQuery(const int timezone, const int minRating, const
     //    cout << "m_rowcount1: " << m_rowCount << endl;
 
     // Now, we tell the internal model to grab stuff.
-    queryModel.setQuery(m_modelQuery);
+    queryModel.setQuery(std::move(modelQuery));
     while (queryModel.canFetchMore()) { queryModel.fetchMore(); }
     generateRoleNames();
 

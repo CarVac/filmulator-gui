@@ -6,6 +6,7 @@
 #include <QStringList>
 #include <exiv2/exiv2.hpp>
 #include <iostream>
+#include <utility>
 
 using namespace std;
 
@@ -13,10 +14,10 @@ SqlModel::SqlModel(QObject *parent) : QAbstractTableModel(parent) {
     // columnCount = 0;
 }
 
-void SqlModel::setQuery(const QSqlQuery &query) {
+void SqlModel::setQuery(QSqlQuery query) {
     beginResetModel();
     // QSqlQueryModel::setQuery( query );
-    queryModel.setQuery(query);
+    queryModel.setQuery(std::move(query));
     while (queryModel.canFetchMore()) { queryModel.fetchMore(); }
     generateRoleNames();
     endResetModel();
