@@ -257,6 +257,8 @@ SlimSplitView {
             flickableDirection: Flickable.HorizontalAndVerticalFlick
             clip: true
             pixelAligned: true
+            flickDeceleration: 1500 * uiScale
+            maximumFlickVelocity: 2500 * uiScale
             property real fitScaleX: flicky.width/bottomImage.width
             property real fitScaleY: flicky.height/bottomImage.height
             property real fitScale: Math.min(fitScaleX, fitScaleY)
